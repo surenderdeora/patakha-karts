@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Patakha Karts</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23ff6b4a%27/%3E%3Cpath d=%27M37 7 17 37h13l-4 20 21-31H34z%27 fill=%27%23fff%27/%3E%3C/svg%3E"
+    />
+    <!-- Read by claude.ai when this page is published as a Claude artifact. -->
+    <meta
+      name="claude:search"
+      content="Patakha Karts is an original 3D kart battle game that runs in the browser. You drive a small cartoon kart around a sunset island arena, grab gem boxes for weapons such as homing rockets, mines, a zapper and a shield, boost with nitro, and battle up to seven bots in timed rounds. It has touch buttons or a joystick with a movable layout, keyboard controls, sound and graphics settings, and a map builder with shareable map codes. A kart brawler or arena racer."
+    />
+    <meta
+      name="description"
+      content="Patakha Karts: an original 3D kart battle game in the browser. Grab gems for 9 weapons, boost with nitro and battle bots on a sunset island."
+    />
+    <!-- build:cdn tools/build.mjs swaps node_modules paths for CDN links in dist/ -->
+    <link rel="stylesheet" href="node_modules/@tabler/icons-webfont/dist/tabler-icons.min.css" />
+    <link rel="stylesheet" href="css/page.css" />
+    <link rel="stylesheet" href="css/game.css" />
+  </head>
+  <body>
+    <main>
+      <h1 class="sr-only">Patakha Karts</h1>
+      <div
+        id="g"
+        tabindex="0"
+        style="
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          background: #ffcdb0;
+          outline: none;
+          user-select: none;
+          -webkit-user-select: none;
+          -webkit-touch-callout: none;
+          -webkit-tap-highlight-color: transparent;
+        "
+      >
+        <div id="vig"></div>
+        <div id="hudL" style="display: none">
+          <span class="pill" id="tm">2:00</span>
+          <div class="hp"><i id="hpf"></i></div>
+        </div>
+        <div id="lb" style="display: none"></div>
+        <div id="qb" role="button" tabindex="0" aria-label="Pause" style="display: none"></div>
+        <div id="fps"></div>
+        <div id="feed"></div>
+        <div id="big"></div>
+        <div id="hit"></div>
+        <div id="tz" style="display: none"></div>
+        <div id="ctl"></div>
+        <div id="etb" class="bar" style="display: none"></div>
+        <div id="pal" class="bar" style="display: none"></div>
+        <div id="lt" style="display: none"></div>
+        <div id="sp" class="scr" style="display: none"></div>
+        <div id="ov" class="scr">
+          <div class="card">
+            <div class="ttl">Patakha <b>Karts</b></div>
+            <div class="sub" id="boot">Loading the arena...</div>
+          </div>
+        </div>
+      </div>
+      <div id="crow">
+        <input
+          id="code"
+          type="text"
+          placeholder="Paste a map code here"
+          aria-label="Map code"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        /><button id="cget" type="button">Get code</button
+        ><button id="cset" type="button">Load</button>
+      </div>
+      <div id="cmsg" role="status"></div>
+    </main>
+    <script>
+      // Shows a message in the loading card if the game cannot start (no WebGL, script error).
+      addEventListener(
+        'error',
+        function () {
+          var b = document.getElementById('boot');
+          if (b && window.THREE)
+            b.textContent =
+              'This browser could not start the 3D game. Try Chrome or Safari with hardware acceleration on, then reload.';
+        },
+        true,
+      );
+    </script>
+    <script src="node_modules/three/build/three.min.js"></script>
+    <script>
+      (function () {
+        var b = document.getElementById('boot');
+        if (!window.THREE && b)
+          b.textContent = 'Could not load the 3D engine, bro. Check your net and reload.';
+      })();
+    </script>
+    <!-- Game scripts: classic scripts sharing one global scope. Keep this order. -->
+    <script src="js/01-config.js"></script>
+    <script src="js/02-scene.js"></script>
+    <script src="js/03-audio.js"></script>
+    <script src="js/04-island.js"></script>
+    <script src="js/05-map.js"></script>
+    <script src="js/06-effects.js"></script>
+    <script src="js/07-karts.js"></script>
+    <script src="js/08-weapons.js"></script>
+    <script src="js/09-combat.js"></script>
+    <script src="js/10-physics.js"></script>
+    <script src="js/11-ai.js"></script>
+    <script src="js/12-controls.js"></script>
+    <script src="js/13-settings.js"></script>
+    <script src="js/14-menus.js"></script>
+    <script src="js/15-editor.js"></script>
+    <script src="js/16-match.js"></script>
+    <script src="js/17-main.js"></script>
+  </body>
+</html>

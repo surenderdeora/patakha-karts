@@ -1,0 +1,167 @@
+/* Page around the game: background, sizing of the game box, the map code row. Light and dark theme. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7dfd1, #160e1b);
+  --ink: light-dark(#2a1a12, #f5e8df);
+  --mu: light-dark(#7a6153, #b8a398);
+  --fld: light-dark(#fffaf6, #241a2a);
+  --bd: light-dark(rgba(42, 26, 18, 0.18), rgba(255, 255, 255, 0.16));
+  --rh: 98px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+body {
+  font:
+    15px/1.4 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 12px 8px;
+}
+#g {
+  height: calc(100vh - var(--rh));
+  height: calc(100dvh - var(--rh));
+  min-height: 320px;
+  max-height: 880px;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(46, 18, 28, 0.24);
+}
+#crow {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+#code {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--fld);
+  color: var(--ink);
+  font:
+    16px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+#code::placeholder {
+  color: var(--mu);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+#crow button {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--fld);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s;
+}
+#crow #cset {
+  background: #ff6b4a;
+  border-color: #ff6b4a;
+  color: #fff;
+}
+#crow button:active {
+  transform: scale(0.96);
+}
+#code:focus-visible,
+#crow button:focus-visible {
+  outline: 3px solid rgba(60, 170, 255, 0.75);
+  outline-offset: 1px;
+}
+#cmsg {
+  min-height: 20px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--mu);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  :root {
+    --rh: 84px;
+  }
+  main {
+    padding: 0 0 6px;
+  }
+  #g {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #crow,
+  #cmsg {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --rh: 0px;
+  }
+  main {
+    padding: 0 0 6px;
+  }
+  #g {
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 300px;
+  }
+  #crow,
+  #cmsg {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

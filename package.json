@@ -1,0 +1,27 @@
+{
+  "name": "patakha-karts",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Patakha Karts - an original 3D kart battle game for the browser (three.js prototype).",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tests/game.test.mjs && node tests/page.test.mjs && node tests/dist.test.mjs",
+    "test:game": "node tests/game.test.mjs",
+    "test:page": "node tests/page.test.mjs",
+    "test:dist": "node tests/dist.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@tabler/icons-webfont": "3.57.0",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "prettier": "3.10.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
